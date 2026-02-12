@@ -1,0 +1,31 @@
+/* Global Styles */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%);
+  background-attachment: fixed;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card-container {
+  perspective: 1000px;
+}
+
+.card {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
