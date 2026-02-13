@@ -23,9 +23,6 @@ namespace JogoDeBaralho.Services
             var players = new List<Player>();
             int cardsPerPlayer = 5;
 
-            // Simple logic: draw all cards at once or one by one.
-            // API allows drawing multiple. Let's draw enough for all players.
-            // Wait, if 5 players, 25 cards.
             int totalCards = numberOfPlayers * cardsPerPlayer;
             
             var drawResponse = await _apiClient.DrawCardsAsync(deckId, totalCards);
@@ -40,9 +37,6 @@ namespace JogoDeBaralho.Services
             for (int i = 0; i < numberOfPlayers; i++)
             {
                 var player = new Player { Name = $"Player {i + 1}" };
-                // Distribute cards in round-robin or chunks.
-                // Prompt: "A quantidade de cartas distribuídas para cada jogador será de 5 cartas por jogador."
-                // Chunks is easier: 0-4 for P1, 5-9 for P2, etc.
                 if (cards.Count >= (i + 1) * cardsPerPlayer)
                 {
                     var playerCards = cards.Skip(i * cardsPerPlayer).Take(cardsPerPlayer).ToList();

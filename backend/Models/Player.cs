@@ -6,6 +6,6 @@ namespace JogoDeBaralho.Models
     {
         public string Name { get; set; }
         public List<Card> Hand { get; set; } = new List<Card>();
-        public int TotalValue { get; set; } // Optional: for game logic
+        public int TotalValue { get; set; }
     }
 }
